@@ -1,5 +1,6 @@
 const express = require('express');
 const usersRouter = require('./routes/users');
+const flatsRouter = require('./routes/flats');
 
 const app = express();
 
@@ -12,5 +13,6 @@ app.get('/', (req, res) => {
 });
 
 app.use('/users', usersRouter);
+app.use('/flats', flatsRouter);
 
 module.exports = app;
