@@ -225,6 +225,72 @@ async function deleteUser(req, res, next) {
   }
 }
 
+async function addFavouriteFlat(req, res, next) {
+  try {
+    const userId = req.user.userId;
+    const flatId = req.params.flatId;
+
+    const user = await User.findById(userId);
+
+    if (!user) {
+      return res.status(404).json({
+        error: 'User not found',
+      });
+    }
+
+    if (user.favouriteFlats.includes(flatId)) {
+      return res.status(400).json({
+        error: 'Flat is already in favourites',
+      });
+    }
+
+    user.favouriteFlats.push(flatId);
+
+    await user.save();
+
+    res.status(200).json({
+      message: 'Flat added to favourites',
+      favouriteFlats: user.favouriteFlats,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function removeFavouriteFlat(req, res, next) {
+  try {
+    const userId = req.user.userId;
+    const flatId = req.params.flatId;
+
+    const user = await User.findById(userId);
+
+    if (!user) {
+      return res.status(404).json({
+        error: 'User not found',
+      });
+    }
+
+    if (!user.favouriteFlats.includes(flatId)) {
+      return res.status(400).json({
+        error: 'Flat is not in favourites',
+      });
+    }
+
+    user.favouriteFlats = user.favouriteFlats.filter(
+      (id) => id.toString() !== flatId
+    );
+
+    await user.save();
+
+    res.status(200).json({
+      message: 'Flat removed from favourites',
+      favouriteFlats: user.favouriteFlats,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
 module.exports = {
   registerUser,
   loginUser,
@@ -232,4 +298,6 @@ module.exports = {
   getAllUsers,
   updateUser,
   deleteUser,
+  addFavouriteFlat,
+  removeFavouriteFlat,
 };
