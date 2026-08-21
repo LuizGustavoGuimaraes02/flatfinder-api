@@ -1,4 +1,5 @@
 const express = require('express');
+const usersRouter = require('./routes/users');
 
 const app = express();
 
@@ -9,5 +10,7 @@ app.get('/', (req, res) => {
     message: 'FlatFinder API is running',
   });
 });
+
+app.use('/users', usersRouter);
 
 module.exports = app;
